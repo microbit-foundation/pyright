@@ -21,6 +21,12 @@ const languages = [
   "lol",
 ];
 
+// Languages that still download unapproved translations; the rest take only
+// what a proofreader has approved, with unapproved strings in English. Drop a
+// language once the download summary shows nothing unapproved, or after
+// trying a download with `--approved-only <id>` and reviewing the diff.
+const includeUnapproved = ["zh-CN"];
+
 /** @type {import("@microbit/i18n-tools").Config} */
 export default {
   crowdin: {
@@ -29,6 +35,7 @@ export default {
     directory: "apps/python-editor-v3",
   },
   languages,
+  includeUnapproved,
   // The simplified subset of pyright's messages the editor shows; plain JSON,
   // copied as-is.
   files: [
