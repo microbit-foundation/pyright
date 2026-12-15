@@ -29,7 +29,7 @@ jobs:
           # .npmrc's min-release-age but not its exclusions, so with every
           # release of the tool under a week old it finds no version to run
           # unless the policy is lifted for this one command.
-          download: npx --yes --min-release-age=0 --package @microbit/i18n-tools@^0.2.0 microbit-i18n download
+          download: npx --yes --min-release-age=0 --package @microbit/i18n-tools@^0.3.0 microbit-i18n download
           app-id: ${{ secrets.I18N_APP_ID }}
           private-key: ${{ secrets.I18N_APP_PRIVATE_KEY }}
           body: >-
